@@ -726,7 +726,7 @@ function checkScratchProgress(ctx, canvas) {
     }
 
     startEmojiRain();
-    setTimeout(showEnding, 16000);
+    setTimeout(showEnding, 11000);
   }
 }
 
