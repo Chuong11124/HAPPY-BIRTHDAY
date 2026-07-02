@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title> Chúc Mừng Sinh Nhật Anh Đôn Iuuu 🎂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Dancing+Script:wght@600;700&display=swap&subset=vietnamese" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Background Music -->
+  <audio id="bgMusic" loop>
+    <source src="music.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- ── PAGE TRANSITION OVERLAY ── -->
+  <div id="transitionOverlay" class="transition-overlay"></div>
+
+  <!-- ============================================================
+       SECTION 1: LOADING → PASSWORD → NOTE → VIDEO
+  ============================================================ -->
+  <section id="page1" class="page active">
+
+    <!-- Screen 1a: Loading -->
+    <div id="screen-loading" class="screen active">
+      <div class="loading-content">
+        <div class="heart-pulse">💝</div>
+        <p class="loading-text">Đang đóng gói tình cảm gửi từ Đà Nẵng hehe...</p>
+        <div class="progress-bar-wrap">
+          <div id="progressBar" class="progress-bar"></div>
+        </div>
+        <p class="loading-sub">Quai ờ mí nuỵt:> 🌸</p>
+      </div>
+    </div>
+
+    <!-- Screen 1b: Password Gate -->
+    <div id="screen-password" class="screen">
+      <div class="password-card">
+        <div class="lock-icon">🔐</div>
+        <h2>Nhập Mật Khẩu</h2>
+        <p class="pw-hint">Chỉ dành riêng cho người đặc biệt nhất 💕</p>
+        <div class="pw-input-wrap">
+          <input type="password" id="pwInput" placeholder="••••••••" maxlength="8" />
+          <button id="pwBtn" onclick="checkPassword()">Mở Khóa</button>
+        </div>
+        <p id="pwError" class="pw-error"></p>
+        <!-- Gợi ý mật khẩu duyên dáng (hiện sau 3 lần sai) -->
+        <p id="pwHintMsg" class="pw-dynamic-hint hidden"></p>
+        <div class="stars-deco">
+          <span>✨</span><span>⭐</span><span>✨</span><span>⭐</span><span>✨</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Screen 1c: 3D Flip Note -->
+    <div id="screen-note" class="screen">
+      <div class="note-scene">
+        <div id="noteCard" class="note-card">
+          <div class="note-front">
+            <div class="note-lines"></div>
+            <div id="typewriterText" class="typewriter-text"></div>
+            <button id="openVideoBtn" class="open-video-btn hidden" onclick="showVideoScreen()">
+              📹 Mở xem nè:>>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Screen 1d: Video Player -->
+    <div id="screen-video" class="screen">
+      <div class="video-container">
+        <div class="video-header">
+          <span class="video-title"> ️🎉 Hép pi bớt đâyyy anh iu nhó!!! 😚👨‍❤️‍💋‍👨 </span>
+        </div>
+        <video id="birthdayVideo" controls playsinline>
+          <source src="birthday_video.mp4" type="video/mp4" />
+        </video>
+        <div id="videoEndMsg" class="video-end hidden">
+          <p> Zời vuýp vuýp 😆</p>
+          <button class="next-btn glow" onclick="goToPage(2)">
+            Còn nữa nhe, chưa hết mô á ️😹 →
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ============================================================
+       SECTION 2: INTERACTIVE MAP - FLIGHT PATH
+  ============================================================ -->
+  <section id="page2" class="page">
+    <div class="map-page">
+      <div class="stars-bg" id="starsBg"></div>
+      <!-- Đám mây bay nền -->
+      <div class="clouds-layer" id="cloudsLayer"></div>
+
+      <div class="map-header">
+        <h2 class="map-title">✈️ Tèn tèn tèn, một món quà đang bày è è tới anh nhó 🛫</h2>
+        <p class="map-subtitle">Em cho nó bay onl anh nhé 🙈</p>
+      </div>
+
+      <div class="svg-map-wrap">
+        <svg id="mapSVG" viewBox="0 0 700 340" xmlns="http://www.w3.org/2000/svg">
+
+          <!-- Dashed flight path -->
+          <path id="flightPath"
+            d="M 120,260 C 200,200 350,120 580,90"
+            fill="none"
+            stroke="rgba(255,255,255,0.3)"
+            stroke-width="2"
+            stroke-dasharray="8 5"
+            class="flight-dash"
+          />
+
+          <!-- Glow path (animated) -->
+          <path id="glowPath"
+            d="M 120,260 C 200,200 350,120 580,90"
+            fill="none"
+            stroke="#ff9fff"
+            stroke-width="2"
+            stroke-dasharray="8 5"
+            opacity="0"
+          />
+
+          <!-- Station: Da Nang -->
+          <g id="station-danang" class="station">
+            <circle cx="120" cy="260" r="10" fill="#ff6b9d" opacity="0.5"/>
+            <circle cx="120" cy="260" r="6" fill="#ff6b9d"/>
+            <circle cx="120" cy="260" r="18" fill="none" stroke="#ff6b9d" stroke-width="1.5" class="pulse-ring" opacity="0"/>
+            <text x="120" y="285" text-anchor="middle" fill="rgba(255,255,255,0.8)" font-size="12" font-family="sans-serif">📍 Đà Nẵng</text>
+          </g>
+
+          <!-- Station: Saigon -->
+          <g id="station-saigon" class="station">
+            <circle cx="580" cy="90" r="10" fill="#ffd700" opacity="0.5"/>
+            <circle cx="580" cy="90" r="6" fill="#ffd700"/>
+            <circle cx="580" cy="90" r="18" fill="none" stroke="#ffd700" stroke-width="1.5" class="pulse-ring" opacity="0"/>
+            <text x="580" y="115" text-anchor="middle" fill="rgba(255,255,255,0.8)" font-size="12" font-family="sans-serif">📍 Sài Gòn</text>
+          </g>
+
+          <!-- Airplane emoji -->
+          <text id="airplane" x="120" y="260" font-size="24" text-anchor="middle" dominant-baseline="central">✈️</text>
+
+        </svg>
+      </div>
+
+      <div class="distance-info">
+        <div class="dist-box">
+          <span class="dist-num">∞</span>
+          <span class="dist-label"> iu anh vô cực</span>
+        </div>
+      </div>
+
+      <button id="toPage3Btn" class="next-btn hidden" onclick="goToPage(3)">
+        Xem thêm cái nì nựa nheee →
+      </button>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 3: MEMORY TIMELINE – POLAROID WALL
+  ============================================================ -->
+  <section id="page3" class="page">
+    <div id="timelineBg" class="timeline-bg">
+
+      <!-- Dây đèn fairy lights -->
+      <div class="fairy-lights" id="fairyLights"></div>
+
+      <div class="tl-header">
+        <h2> 📷 Kỷ Niệm Nè hehe💗</h2>
+        <p>Những khoảnh khắc em gấc quý</p>
+      </div>
+
+      <!-- ── ROW 1: 3 polaroids ── -->
+      <div class="pw-row tl-obs">
+        <div class="pw-card pw-r1">
+          <div class="pw-photo blur-img">
+            <img class="photo-img" src="IMG/Lần Đầu Gặp.jpg" alt="Ảnh 1" />
+          </div>
+          <div class="pw-caption">
+            <span class="pw-date"> Ngày 1 Tháng 2, 2026</span>
+            <span class="pw-title">Lần Đầu Gặp Nhaoo</span>
+            <span class="pw-note w-group">
+              <span class="w">Mê</span> <span class="w">anh</span> <span class="w">Đôn</span>
+              <span class="w">lắm</span> <span class="w">lunnn</span> 
+            </span>
+          </div>
+        </div>
+
+        <div class="pw-card pw-r2">
+          <div class="pw-photo blur-img">
+            <img class="photo-img" src="IMG/Chuyến Đi Hội An.jpg" alt="Ảnh 2" />
+          </div>
+          <div class="pw-caption">
+            <span class="pw-date"> Ngày 2 Tháng 2, 2026</span>
+            <span class="pw-title">Chuyến Đi Hội An</span>
+            <span class="pw-note w-group">
+              <span class="w">Đèn</span> <span class="w">lồng</span> <span class="w">lung</span>
+              <span class="w">linh,</span> <span class="w"> hai ta</span> <span class="w">xinh</span>
+              <span class="w">như</span> <span class="w">tiên :D</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="pw-card pw-r3">
+          <div class="pw-photo blur-img">
+            <img class="photo-img" src="IMG/Wefood.jpg" alt="Ảnh 3" />
+          </div>
+          <div class="pw-caption">
+            <span class="pw-date"> Ngày 25 Tháng 4, 2026</span>
+            <span class="pw-title">Ngày Tháng Bên Nhau</span>
+            <span class="pw-note w-group">
+              <span class="w">Tuyệt</span> <span class="w">cú </span> <span class="w">mèo, </span>
+              <span class="w"> Hê</span> <span class="w"> hê </span> <span class="w"> hê </span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── ROW 2: 2 polaroids (lớn hơn, so le) ── -->
+      <div class="pw-row pw-row-2col tl-obs">
+        <div class="pw-card pw-large pw-r4">
+          <div class="pw-photo blur-img">
+            <img class="photo-img" src="IMG/Anh Đôn 2.jpg" alt="Ảnh 4" />
+          </div>
+          <div class="pw-caption">
+            <span class="pw-date">Tháng 4, 2026</span>
+            <span class="pw-title">Khoảnh Khắc Ngọt Ngào</span>
+            <span class="pw-note w-group">
+              <span class="w">Chòi,</span> <span class="w"> Ảnh </span> <span class="w"> bứt </span>
+              <span class="w"> hoa</span> <span class="w"> tẹng</span> <span class="w">mình</span>
+              <span class="w">kk</span> <span class="w">"Cute"^^ </span>
+            </span>
+          </div>
+        </div>
+
+        <div class="pw-card pw-large pw-r5">
+          <div class="pw-photo blur-img">
+            <img class="photo-img" src="IMG/We17.jpg" alt="Ảnh 5" />
+          </div>
+          <div class="pw-caption">
+            <span class="pw-date"> Ngày 15 Tháng 5, 2026</span>
+            <span class="pw-title">Em Vào Lại Sài Gòn</span>
+            <span class="pw-note w-group">
+              <span class="w">Vào </span> <span class="w">phá </span>
+              <span class="w">anh </span> <span class="w">tiếp</span> <span class="w"> há há</span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── SPECIAL PORTRAIT FRAME "Bây Giờ" ── -->
+      <div class="pw-ba-wrap tl-obs">
+        <div class="pw-ba-label">
+          <span class="pw-date" style="color:var(--gold)">✦ Anh Bây Giờ ✦</span>
+          <h3 style="color:white;font-size:17px;margin:4px 0 10px">Không lói nhìu, ảnh đẹp trai vãi</h3>
+        </div>
+        <!-- Khung ảnh đặc biệt -->
+        <div class="portrait-frame-wrap">
+          <!-- Góc trang trí -->
+          <div class="frame-corner frame-corner-tl">🌸</div>
+          <div class="frame-corner frame-corner-tr">🌸</div>
+          <div class="frame-corner frame-corner-bl">💕</div>
+          <div class="frame-corner frame-corner-br">💕</div>
+          <!-- Dải hoa viền trên/dưới -->
+          <div class="frame-deco frame-deco-top">✨ 🌷 💛 🌷 ✨</div>
+          <div class="frame-deco frame-deco-bot">✨ 🌷 💛 🌷 ✨</div>
+          <!-- Ảnh chính -->
+          <div class="portrait-inner">
+            <img class="portrait-img blur-img" src="IMG/Bây Giờ.jpg" alt="Anh Đôn bây giờ" />
+          </div>
+          <!-- Caption dưới ảnh bên trong khung -->
+          <div class="portrait-caption">
+            <span class="portrait-caption-text">💗 Đẹp trai nhất vũ trụ 💗</span>
+          </div>
+        </div>
+        <p style="text-align:center;color:rgba(255,255,255,0.5);font-size:13px;margin-top:10px">Anh của em mãi mãi iu nhất 🫶</p>
+      </div>
+
+      <!-- ── ROW 3: 3 polaroids ── -->
+      <div class="pw-row tl-obs">
+        <div class="pw-card pw-r6">
+          <div class="pw-photo blur-img">
+            <img class="photo-img" src="IMG/Gọi Video.jpg" alt="Ảnh 13" />
+          </div>
+          <div class="pw-caption">
+            <span class="pw-date">Ngày 10 Tháng 4, 2026</span>
+            <span class="pw-title">Những Đêm Gọi Video</span>
+            <span class="pw-note w-group">
+              <span class="w">Màn</span> <span class="w">hình</span> <span class="w">nhỏ</span>
+              <span class="w">chứa</span> <span class="w">cả</span> <span class="w">trời</span>
+              <span class="w">thương</span> <span class="w">nhớ hehe</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="pw-card pw-r7">
+          <div class="pw-photo blur-img">
+            <img class="photo-img" src="IMG/We1.jpg" alt="Ảnh 7" />
+          </div>
+          <div class="pw-caption">
+            <span class="pw-date"> Tháng 2, 2026</span>
+            <span class="pw-title"> Tấm nì dthw quá chời</span>
+            <span class="pw-note w-group">
+              <span class="w">Còn</span> <span class="w">nhìu</span> <span class="w">tấm</span>
+              <span class="w">lắm</span> <span class="w">lunnnn</span> 
+            </span>
+          </div>
+        </div>
+
+        <div class="pw-card pw-r8">
+          <div class="pw-photo blur-img">
+            <img class="photo-img" src="IMG/Cùng Nhau Phát Triển.jpg" alt="Ảnh 8" />
+          </div>
+          <div class="pw-caption">
+            <span class="pw-date">Mọi Ngày</span>
+            <span class="pw-title">Mình Cùng Phát Triển</span>
+            <span class="pw-note w-group">
+              <span class="w">Tụi mình</span> <span class="w">ngày</span> <span class="w">càng</span>
+              <span class="w">tỏa</span> <span class="w">sáng</span> <span class="w">theo</span>
+              <span class="w">cách</span> <span class="w">riêng.</span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── ROW 4: 2 polaroids (ảnh 9 & 10 – cuối hành trình, lớn hơn) ── -->
+      <div class="pw-row pw-row-2col tl-obs">
+        <div class="pw-card pw-large pw-r9">
+          <div class="pw-photo blur-img">
+            <img class="photo-img" src="IMG/Kỷ Niệm Đáng Nhớ.jpg" alt="Ảnh 9" />
+          </div>
+          <div class="pw-caption">
+            <span class="pw-date">Ngày 24 Tháng 4, 2026</span>
+            <span class="pw-title">Kỷ Niệm Đáng Nhớ</span>
+            <span class="pw-note w-group">
+              <span class="w">Được</span> <span class="w">anh</span> <span class="w">í</span>
+              <span class="w">chở</span> <span class="w">khà</span> <span class="w">khà</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="pw-card pw-large pw-r10 pw-birthday">
+          <div class="pw-birthday-ribbon">🎂 Sinh Nhật</div>
+          <div class="pw-photo blur-img">
+            <img class="photo-img" src="IMG/Birthday.jpg" alt="Ảnh Sinh nhật" />
+          </div>
+          <div class="pw-caption">
+            <span class="pw-date" style="color:#ff6b9d">Hôm Nay 🎂</span>
+            <span class="pw-title">Sinh Nhật Anh Yêu</span>
+            <span class="pw-note w-group">
+              <span class="w">Chúc</span> <span class="w">mừng</span> <span class="w">sinh</span>
+              <span class="w">nhật</span> <span class="w">trai</span> <span class="w"> đệp kk</span>
+              <span class="w">💕</span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tl-footer">
+        <button class="next-btn glow" onclick="goToPage(4)">
+          Nhận Quà Sinh Nhật Nhóoo 🎁
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 4: VIRTUAL ROOM - POINT AND CLICK
+  ============================================================ -->
+  <section id="page4" class="page">
+    <div class="room-bg">
+      <canvas id="roomBgCanvas"></canvas>
+      <canvas id="confettiCanvas" class="confetti-canvas"></canvas>
+
+      <div class="room-header">
+        <h2>🏠 Một Món Quà Nho Nhỏ:> </h2>
+        <p>Click vào đồ vật để xem nhé anh!</p>
+      </div>
+
+      <div class="room-scene">
+        <div class="desk">
+          <div class="room-item" id="itemLetter" onclick="openLetterPopup()">
+            <div class="item-glow"></div>
+            <div class="item-icon">💌</div>
+            <span class="item-label">Thư Tay</span>
+          </div>
+          <div class="room-item" id="itemGift" onclick="openGiftPopup()">
+            <div class="item-glow"></div>
+            <div class="item-icon">🎁</div>
+            <span class="item-label">Hộp Quà</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== POPUP: Letter ===== -->
+    <div id="letterPopup" class="popup-overlay hidden">
+      <div class="popup-card letter-card">
+        <button class="popup-close" onclick="closePopup('letterPopup')">✕</button>
+        <div class="birthday-deco" id="birthdayDeco">
+          <span>🎉</span><span>🎊</span><span>🥳</span>
+          <span>🎈</span><span>🎁</span><span>🎂</span>
+          <span>✨</span><span>💖</span><span>🌸</span>
+        </div>
+        <div class="letter-paper">
+          <div class="letter-top">
+            <span class="letter-date">Đà Nẵng, 03/07/2026 💕</span>
+          </div>
+          <div class="letter-body" id="letterBody">
+            <p>Gửi anh iu của em,</p>
+            <p>
+              Hôm nay là <span class="hl-word">ngày sinh nhật</span> của anh — ngày mà em luôn chờ đợi để được gửi đến anh những điều <span class="hl-word">yêu thương</span> nhất.
+            </p>
+            <p>
+              Từ khoảnh khắc lần đầu gặp nhau, anh đã biết em là người <span class="hl-word">đặc biệt nhất</span> trong cuộc đời em.
+            </p>
+            <p>
+              Nội dung mà em muốn nói nhất với anh nằm trong <span class="hl-word"> hộp quà</span> em gửi nheee.</span> 
+            </p>
+            <p>
+              Chúc anh <span class="hl-word">sinh nhật vui vẻ</span>, luôn khỏe mạnh, hạnh phúc và xinh đẹp như hoa hướng dương. Em sẽ luôn <span class="hl-word">bên cạnh anh</span> dù gần hay xa.
+            </p>
+            <p class="letter-sign">Mãi yêu anh,<br><strong> Đức Chương 💗</strong></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== POPUP: Scratch Gift Card ===== -->
+    <div id="giftPopup" class="popup-overlay hidden">
+      <div class="popup-card gift-card">
+        <button class="popup-close" onclick="closePopup('giftPopup')">✕</button>
+        <h3 class="gift-title">🎁 Quà Bí Mật</h3>
+        <p class="gift-hint">Dùng ngón tay / chuột để cào nhé!</p>
+
+        <div class="scratch-wrap" id="scratchWrap">
+          <div class="ticket-reveal" id="ticketReveal">
+            <label class="video-upload-zone hidden" id="videoUploadZone">
+              <input type="file" accept="video/*" id="giftVideoInput" onchange="loadGiftVideo(this)" />
+            </label>
+            <div class="gift-video-wrap" id="giftVideoWrap">
+              <video id="giftVideo" controls playsinline loop>
+                <source id="giftVideoSrc" src="Video last.mp4" type="video/mp4" />
+              </video>
+              <div class="gift-video-caption">💝 Bí mật sẽ được bật mí kk 💝</div>
+            </div>
+          </div>
+          <canvas id="scratchCanvas"></canvas>
+        </div>
+
+        <p id="scratchProgress" class="scratch-progress">Cào để xem quà bí mật nhó... 🤫</p>
+      </div>
+    </div>
+
+    <!-- ===== SCREEN: Ending ===== -->
+    <div id="endingScreen" class="ending-screen hidden">
+      <div class="ending-stars" id="endingStars"></div>
+      <div class="ending-content">
+        <div class="ending-heart">💝</div>
+        <h1 class="ending-title">Chúc Mừng Sinh Nhật</h1>
+        <h2 class="ending-name">Anh Đôn Của Em</h2>
+        <p class="ending-msg"> Sau món quà này mong anh sẽ vui nhiều hơn nữa hehe <br> Iu iu iu anh 💕</p>
+        <div class="ending-actions">
+          <button class="next-btn glow" onclick="replayFromStart()">🔄 Xem lại từ đầu</button>
+          <button class="next-btn" style="background:linear-gradient(135deg,#ffd700,#ff9f7f);margin-top:0.75rem" onclick="closeEnding()">💌 Quay lại </button>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- Floating music button -->
+  <button id="musicBtn" class="music-btn" onclick="toggleMusic()">🎵</button>
+
+  <script src="script.js"></script>
+</body>
+</html>
